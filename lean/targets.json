@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164537-3EE8-GodsilLatoFirstTransferPeriodWithoutSwitching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the possible ratios of the first perfect state transfer time from a vertex $a$ to a distinct vertex $b$ to the minimum vertex period at $a$, over finite unweighted oriented graphs admitting such a transfer and having no switching automorphism sending $a$ to $b$.\n\nProve that a real number $r$ occurs as such a ratio if and only if\n$$\n0<r<1\\quad\\text{and}\\quad\\cos(2\\pi r)\\in\\mathbb{Q}.\n$$",
+          "title": "Godsil–Lato’s question on the first transfer time relative to the period without switching symmetry",
+          "value": "The ratio classification identifies the arithmetic constraint on normalized transfer times even when the two vertices have no connecting switching symmetry. Both rational and irrational ratios occur, and every admissible ratio has a connected oriented realization."
+        },
+        "zh": {
+          "statement": "在有限无权有向图中，设从顶点 $a$ 到异于它的顶点 $b$ 存在完美态转移，且不存在把 $a$ 送到 $b$ 的切换自同构。确定从 $a$ 到 $b$ 的首次完美态转移时间与 $a$ 的最小顶点周期之比的所有可能值。\n\n证明实数 $r$ 能够成为这样的比值，当且仅当\n$$\n0<r<1\\quad\\text{且}\\quad\\cos(2\\pi r)\\in\\mathbb{Q}.\n$$",
+          "title": "Godsil–Lato 关于无切换对称性时首次转移时间与周期关系的问题",
+          "value": "该分类刻画没有连接切换对称性的顶点对的归一化转移时刻所满足的算术条件。有理与无理比值均可出现，每个满足条件的比值都有连通有向图实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chris Godsil",
+          "Sabrina Lato"
+        ],
+        "locator": "arXiv:2002.04666v2, §8, p. 16, second bullet. Definitions in §§1–3, 6.",
+        "path": "README.md",
+        "prior_credit": "Godsil and Lato posed the question in 2020 and gave an irrational-ratio example in Figure 3. Song (arXiv:2610.08333v1, 2026) proved the complete normalized-time-set classification in Theorem 1.1 and the switching constraint in Lemma 6.5. Together with Lemmas 2.1–2.2 these imply the exact pairwise ratio classification by the two explicit finite time sets described in the prior-solution reference. Corollary 6.9 and Theorem 7.3 give irrational and rational examples, respectively.",
+        "revision": "91268bad4b5f5a843175bbfcbd1d6679012aa233",
+        "sha256": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3"
+      },
+      "state": "preparing",
+      "target_digest": "62c350166061b3de6257cb45f2e537110ac18778d290dde10e0df5d2134d26a9"
+    }
+  }
 }

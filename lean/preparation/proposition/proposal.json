@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is finite, simple and unweighted, with each edge given one direction. Its real skew adjacency matrix $A$ has zero diagonal, $A_{ij}=1$ for an arc $i\\to j$, $A_{ji}=-1$ for that arc, and zero entries for nonadjacent vertices.",
+      "id": "oriented-adjacency",
+      "lean_fragment": "def godsilLatoOrientedAdjacency {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  Aᵀ = -A ∧ (∀ i, A i i = 0) ∧\n    ∀ i j, A i j = 0 ∨ A i j = 1 ∨ A i j = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $U(t)=\\exp(tA)$. Perfect state transfer from $a$ to $b$ at $t$ means $U(t)e_a=\\pm e_b$, equivalently $|U(t)_{ba}|=1$, using standard coordinate vectors $e_a,e_b$.",
+      "id": "transition-entry",
+      "lean_fragment": "  let U : Matrix (Fin n) (Fin n) ℂ := NormedSpace.exp ((t : ℂ) • A)\n  ‖U b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A switching automorphism is a signed permutation matrix $P$ satisfying $P^{\\mathsf T}AP=A$. Equivalently, $Pe_i=s_i e_{\\sigma(i)}$ for a permutation $\\sigma$ of the vertices and signs $s_i\\in\\{1,-1\\}$ with $A_{ij}=s_i s_j A_{\\sigma(i),\\sigma(j)}$ for all $i,j$.",
+      "id": "signed-permutation",
+      "lean_fragment": "  ∃ (σ : Equiv.Perm (Fin n)) (s : Fin n → ℂ),\n    (∀ i, s i = 1 ∨ s i = -1) ∧ σ a = b ∧\n    ∀ i j, A i j = s i * s j * A (σ i) (σ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hypothesis excludes every such matrix with $\\sigma(a)=b$.",
+      "id": "no-connecting-switching",
+      "lean_fragment": "    godsilLatoOrientedAdjacency A ∧ a ≠ b ∧\n    ¬ godsilLatoSwitching A a b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The period $T$ is the least positive $t$ with $U(t)e_a=\\pm e_a$.",
+      "id": "minimum-vertex-period",
+      "lean_fragment": "    IsLeast {t : ℝ | 0 < t ∧ godsilLatoTransfer A a a t} T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first transfer time $\\tau$ is the least positive $t$ with $U(t)e_a=\\pm e_b$ for the specified ordered pair of distinct vertices. Thus $r=\\tau/T$.",
+      "id": "first-ordered-transfer-ratio",
+      "lean_fragment": "    IsLeast {t : ℝ | 0 < t ∧ godsilLatoTransfer A a b t} (r * T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a real number $r$ occurs as such a ratio if and only if\n$$\n0<r<1\\quad\\text{and}\\quad\\cos(2\\pi r)\\in\\mathbb{Q}.\n$$",
+      "id": "ratio-classification",
+      "lean_fragment": "  ∀ r : ℝ, godsilLatoRatioRealizable r ↔\n    0 < r ∧ r < 1 ∧ ∃ q : ℚ, Real.cos (2 * Real.pi * r) = (q : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91268bad4b5f5a843175bbfcbd1d6679012aa233",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both directions of the ratio classification for a specified ordered pair in a finite unweighted oriented graph, using its first positive transfer and the source vertex's minimum positive return.",
+      "credit": "Chris Godsil and Sabrina Lato posed the question in §8 of their 2020 preprint. Xingkun Song's 2026 Theorem 1.1 and Lemmas 2.1, 2.2 and 6.5 supply the results that yield the exact pairwise classification.",
+      "motivation": "Godsil and Lato asked which ratios can occur when the transferring vertices lack a connecting switching symmetry. Their five-vertex example shows that the first transfer may be an irrational multiple of the minimum vertex period.",
+      "statement": "Determine the possible ratios of the first perfect state transfer time from a vertex $a$ to a distinct vertex $b$ to the minimum vertex period at $a$, over finite unweighted oriented graphs admitting such a transfer and having no switching automorphism sending $a$ to $b$.\n\nProve that a real number $r$ occurs as such a ratio if and only if\n$$\n0<r<1\\quad\\text{and}\\quad\\cos(2\\pi r)\\in\\mathbb{Q}.\n$$",
+      "title": "Godsil–Lato’s question on the first transfer time relative to the period without switching symmetry"
+    },
+    "zh": {
+      "contribution": "冻结目标对有限无权有向图的指定有序异点对，形式化刻画首次正转移时间除以源点最小正回归周期后可以得到的全部实数比值。",
+      "credit": "原提问见 Chris Godsil 与 Sabrina Lato 的 2020 年预印本第 8 节第二问。Xingkun Song 于 2026 年证明的定理 1.1 和引理 2.1、2.2、6.5 给出完整比值分类所需的结果。",
+      "motivation": "Godsil 与 Lato 在五顶点有向图中找到了无连接切换自同构且首转比值为无理数的例子，继而询问首次转移时间与最小顶点周期的关系。",
+      "statement": "在有限无权有向图中，设从顶点 $a$ 到异于它的顶点 $b$ 存在完美态转移，且不存在把 $a$ 送到 $b$ 的切换自同构。确定从 $a$ 到 $b$ 的首次完美态转移时间与 $a$ 的最小顶点周期之比的所有可能值。\n\n证明实数 $r$ 能够成为这样的比值，当且仅当\n$$\n0<r<1\\quad\\text{且}\\quad\\cos(2\\pi r)\\in\\mathbb{Q}.\n$$",
+      "title": "Godsil–Lato 关于无切换对称性时首次转移时间与周期关系的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164537-3EE8-GodsilLatoFirstTransferPeriodWithoutSwitching",
+  "review_scope": {
+    "boundary_cases": "Zero and one are excluded by distinctness modulo the period. At one half, the time set {0,1/2,2/3} gives a trivial translation stabilizer, since the subgroup of order three would force the set containing zero to be {0,1/3,2/3}.",
+    "correspondence": {
+      "conclusion": "For every real r the frozen target asserts realizability if and only if it lies strictly between 0 and 1 and cos(2πr) equals the real cast of a rational.",
+      "correspondence": "The target's row b column a is the amplitude of evolution from a to b. The switching equality expands signed permutation conjugation, and both time definitions use IsLeast on the intended positive-time sets.",
+      "definitions": "The signed skew adjacency, exponential evolution, real phases, signed permutation, source vertex period, directed first transfer and ratio match the accepted English and Chinese text and the frozen Lean definitions.",
+      "hypotheses": "The graph is finite, simple, unweighted and oriented. The distinct ordered pair has transfer and no connecting signed permutation preserving the adjacency. The return and transfer minima use positive times.",
+      "reviewer": "site-review-wcCBidly2q-J4853dAxhLSnQdy0rGf9iBEZHU47y4Bs",
+      "scope": "The question concerns an ordered pair and its vertex period, with graph order and class size allowed to vary. Song's separate classification of complete normalized time sets supplies the existence theorem used here.",
+      "source_statement": "Godsil–Lato arXiv:2002.04666v2, §8, p. 16, second bullet asks how the period and first perfect transfer time are related when the involved vertices have no connecting switching automorphism."
+    },
+    "dependencies": "Godsil–Lato §§1–3 and 6 give the definitions. Song's Lemmas 2.1–2.2 give periodicity and normalized times, Theorem 1.1 and §5.3 give arithmetic classification and realizations, and Lemma 6.5 restricts connecting switches.",
+    "domains": "Lean uses Fin n for vertices, complex matrices with real entries 0 and ±1 for oriented adjacency, real times and ratios, and a rational witness for the cosine.",
+    "nonvacuity": "Song's nine-vertex graph in Theorem 7.3 realizes the two directed ratios 1/3 and 2/3 without a connecting switching automorphism. Corollary 6.9 gives irrational examples.",
+    "preparer": "site-publication-91268bad4b5f5a843175bbfcbd1d6679012aa233",
+    "reviewer": "site-review-wcCBidly2q-J4853dAxhLSnQdy0rGf9iBEZHU47y4Bs",
+    "source_sha256": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3",
+    "target_digest": "62c350166061b3de6257cb45f2e537110ac18778d290dde10e0df5d2134d26a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chris Godsil",
+      "Sabrina Lato"
+    ],
+    "locator": "arXiv:2002.04666v2, §8, p. 16, second bullet. Definitions in §§1–3, 6.",
+    "path": "README.md",
+    "prior_credit": "Godsil and Lato posed the question in 2020 and gave an irrational-ratio example in Figure 3. Song (arXiv:2610.08333v1, 2026) proved the complete normalized-time-set classification in Theorem 1.1 and the switching constraint in Lemma 6.5. Together with Lemmas 2.1–2.2 these imply the exact pairwise ratio classification by the two explicit finite time sets described in the prior-solution reference. Corollary 6.9 and Theorem 7.3 give irrational and rational examples, respectively.",
+    "revision": "91268bad4b5f5a843175bbfcbd1d6679012aa233",
+    "sha256": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3"
+  },
+  "source_digest": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3",
+  "sources": {
+    "README.md": {
+      "sha256": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix Matrix.Norms.Operator\n\n/-- The real skew adjacency matrix of a finite simple unweighted oriented graph,\nrepresented over the complex numbers. -/\ndef godsilLatoOrientedAdjacency {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  Aᵀ = -A ∧ (∀ i, A i i = 0) ∧\n    ∀ i j, A i j = 0 ∨ A i j = 1 ∨ A i j = -1\n\n/-- A modulus-one transition entry expresses perfect state transfer.\nThe real orthogonal evolution of an oriented adjacency allows both signs. -/\nnoncomputable def godsilLatoTransfer {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) (a b : Fin n) (t : ℝ) : Prop :=\n  let U : Matrix (Fin n) (Fin n) ℂ := NormedSpace.exp ((t : ℂ) • A)\n  ‖U b a‖ = 1\n\n/-- A signed permutation preserves the adjacency by conjugation and sends\nthe coordinate line at a to the coordinate line at b. -/\ndef godsilLatoSwitching {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) (a b : Fin n) : Prop :=\n  ∃ (σ : Equiv.Perm (Fin n)) (s : Fin n → ℂ),\n    (∀ i, s i = 1 ∨ s i = -1) ∧ σ a = b ∧\n    ∀ i j, A i j = s i * s j * A (σ i) (σ j)\n\n/-- The ratio of the first positive transfer for the specified ordered pair\nto the least positive vertex return, with no connecting switching automorphism. -/\nnoncomputable def godsilLatoRatioRealizable (r : ℝ) : Prop :=\n  ∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) (a b : Fin n) (T : ℝ),\n    godsilLatoOrientedAdjacency A ∧ a ≠ b ∧\n    ¬ godsilLatoSwitching A a b ∧\n    IsLeast {t : ℝ | 0 < t ∧ godsilLatoTransfer A a a t} T ∧\n    IsLeast {t : ℝ | 0 < t ∧ godsilLatoTransfer A a b t} (r * T)\n\n/-- Godsil–Lato, Section 8, second question, with the exact\nratio classification deduced from Song's Theorem 1.1 and Lemma 6.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℝ, godsilLatoRatioRealizable r ↔\n    0 < r ∧ r < 1 ∧ ∃ q : ℚ, Real.cos (2 * Real.pi * r) = (q : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "62c350166061b3de6257cb45f2e537110ac18778d290dde10e0df5d2134d26a9"
+  },
+  "target_id": "proposition"
+}

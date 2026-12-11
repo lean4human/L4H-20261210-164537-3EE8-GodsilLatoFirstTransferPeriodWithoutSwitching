@@ -24,6 +24,30 @@
           "value": "该分类刻画没有连接切换对称性的顶点对的归一化转移时刻所满足的算术条件。有理与无理比值均可出现，每个满足条件的比值都有连通有向图实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one are excluded by distinctness modulo the period. At one half, the time set {0,1/2,2/3} gives a trivial translation stabilizer, since the subgroup of order three would force the set containing zero to be {0,1/3,2/3}.",
+        "correspondence": {
+          "conclusion": "For every real r the frozen target asserts realizability if and only if it lies strictly between 0 and 1 and cos(2πr) equals the real cast of a rational.",
+          "correspondence": "The target's row b column a is the amplitude of evolution from a to b. The switching equality expands signed permutation conjugation, and both time definitions use IsLeast on the intended positive-time sets.",
+          "definitions": "The signed skew adjacency, exponential evolution, real phases, signed permutation, source vertex period, directed first transfer and ratio match the accepted English and Chinese text and the frozen Lean definitions.",
+          "hypotheses": "The graph is finite, simple, unweighted and oriented. The distinct ordered pair has transfer and no connecting signed permutation preserving the adjacency. The return and transfer minima use positive times.",
+          "reviewer": "site-review-wcCBidly2q-J4853dAxhLSnQdy0rGf9iBEZHU47y4Bs",
+          "scope": "The question concerns an ordered pair and its vertex period, with graph order and class size allowed to vary. Song's separate classification of complete normalized time sets supplies the existence theorem used here.",
+          "source_statement": "Godsil–Lato arXiv:2002.04666v2, §8, p. 16, second bullet asks how the period and first perfect transfer time are related when the involved vertices have no connecting switching automorphism."
+        },
+        "dependencies": "Godsil–Lato §§1–3 and 6 give the definitions. Song's Lemmas 2.1–2.2 give periodicity and normalized times, Theorem 1.1 and §5.3 give arithmetic classification and realizations, and Lemma 6.5 restricts connecting switches.",
+        "domains": "Lean uses Fin n for vertices, complex matrices with real entries 0 and ±1 for oriented adjacency, real times and ratios, and a rational witness for the cosine.",
+        "evidence": {
+          "audit_sha256": "b6e7c346022ad9a3f87df4dfb56bc5db8985646c0445dc96be3d1e297b9b877f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46c5d3a8effe001964005037f681ba4e96c1e1f665ff22320ad33db2e8b18e69"
+        },
+        "nonvacuity": "Song's nine-vertex graph in Theorem 7.3 realizes the two directed ratios 1/3 and 2/3 without a connecting switching automorphism. Corollary 6.9 gives irrational examples.",
+        "preparer": "site-publication-91268bad4b5f5a843175bbfcbd1d6679012aa233",
+        "reviewer": "site-review-wcCBidly2q-J4853dAxhLSnQdy0rGf9iBEZHU47y4Bs",
+        "source_sha256": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3",
+        "target_digest": "62c350166061b3de6257cb45f2e537110ac18778d290dde10e0df5d2134d26a9"
+      },
       "source": {
         "authors": [
           "Chris Godsil",
@@ -35,7 +59,7 @@
         "revision": "91268bad4b5f5a843175bbfcbd1d6679012aa233",
         "sha256": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "62c350166061b3de6257cb45f2e537110ac18778d290dde10e0df5d2134d26a9"
     }
   }

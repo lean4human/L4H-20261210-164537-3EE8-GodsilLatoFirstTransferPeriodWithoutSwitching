@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Matrices of order zero or one are harmless under the distinct-pair condition. Extra connected components preserve the transition block for the involved vertices.",
+      "clause": "oriented-adjacency",
+      "conclusion": "The predicate recovers exactly the source's real oriented adjacency up to relabeling, so every graph witness and every Lean matrix witness supply the same data.",
+      "definitions": "Skew symmetry and the three permitted values give an oriented adjacency with zero diagonal and complementary signs on each arc. The complex matrix representation embeds these real values.",
+      "dependencies": "This clause uses the sign convention in Godsil–Lato §1 and Song §2, where Hermitian adjacency H=iA corresponds to the same real skew adjacency.",
+      "hypotheses": "The source uses a simple unweighted oriented graph. A zero diagonal excludes loops and the entry rule gives zero for nonedges and one direction for every edge.",
+      "nonvacuity": "Godsil and Lato's Figure 3 illustrates the domain with a five-vertex oriented graph. Song's affirmative realizations also give finite oriented witnesses.",
+      "quantifiers": "An arbitrary finite graph can be labeled by Fin n, with n existentially quantified in realizability. The entry condition ranges over every ordered pair of indices.",
+      "scope_and_credit": "This representation encodes Godsil and Lato's graph model. Song's later theorem supplies witnesses for the classification under the same unweighted oriented convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero only a return occurs. For a distinct pair the least positive transfer selects the proper representative, while reverse transfer uses the transposed indices.",
+      "clause": "transition-entry",
+      "conclusion": "The displayed entry uses row b and column a, exactly the order used by Lean. Thus the target checks the same forward evolution and the same ordered transfer.",
+      "definitions": "The matrix exponential of the real skew adjacency at a real time is real orthogonal. Its source column has norm one, so a modulus-one entry is equivalent to the signed target basis vector.",
+      "dependencies": "Godsil–Lato §1 gives the evolution and phase definition, and Lemma 2.1 restricts phases to ±1. Song §2 uses the same column convention.",
+      "hypotheses": "Real entries and skew symmetry follow from the graph predicate. They ensure that both signs are allowed and exhaust the phases for a modulus-one transition entry.",
+      "nonvacuity": "Godsil and Lato give a transfer from vertex 3 to vertex 4 in Figure 3. Song's Theorem 7.3 provides an example with distinct first times in the two directions.",
+      "quantifiers": "Transfer is a predicate of any real time and a specified source a and target b. The least-time clauses later restrict times to positive reals.",
+      "scope_and_credit": "The entry predicate encodes the source's oriented-graph evolution. Song's mixed-graph notation specializes to it through H=iA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign on the mapped source column can be either sign. The inverse of a preserving signed permutation also preserves the adjacency.",
+      "clause": "signed-permutation",
+      "conclusion": "The signed permutation and its elementwise identity jointly encode the switching automorphism used in the original question.",
+      "definitions": "For the column convention Pe_i=s_i e_{σ(i)}, the i,j entry of PᵀAP is s_i s_j A_{σ(i),σ(j)}. The Lean equality lists its sides in the order A=PᵀAP.",
+      "dependencies": "Godsil–Lato §3 defines the preserving monomial matrix, and Lemma 3.1 establishes its commutation with the quantum walk.",
+      "hypotheses": "A switching witness preserves the given adjacency and sends the underlying coordinate line at a to the coordinate line at b. Each sign is real and equal to ±1.",
+      "nonvacuity": "The identity permutation with all signs positive gives a switching automorphism for every adjacency. Mapping an ordered pair of distinct vertices requires a witness with σ(a)=b.",
+      "quantifiers": "A witness consists of one permutation and one sign assignment. The sign restriction holds at every vertex and the preservation identity holds for every pair of vertices.",
+      "scope_and_credit": "Godsil and Lato give the switching definition. Song's Lemma 6.5 applies this kind of commuting monomial matrix to a complete transfer class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity always preserves the adjacency and each of its own vertex labels. The distinctness clause and the pair condition prevent it from serving as a connecting witness.",
+      "clause": "no-connecting-switching",
+      "conclusion": "The nonexistence clause is fixed for the specified pair. Invertibility makes absence of a map in the displayed direction equivalent to absence in the reverse direction.",
+      "definitions": "The predicate uses the underlying vertex permutation of the signed matrix. Mapping the source coordinate line permits either coefficient on that line.",
+      "dependencies": "Godsil–Lato §3 supplies the definition, and the second question of §8 gives the exclusion. Song's Lemma 6.5 supplies the sufficient criterion used for the constructions.",
+      "hypotheses": "The graph has an ordered pair of distinct vertices and excludes each switching automorphism connecting that pair. The original question refers to the vertices involved in transfer.",
+      "nonvacuity": "Figure 3 and Song's Theorem 7.3 give a pair with no connecting switch. Song's Lemma 6.5 explains why trivial translation stabilizers yield this exclusion in the realizations.",
+      "quantifiers": "Lean negates the full existential predicate of a preserving signed permutation that sends a to b, thereby quantifying over all such permutations and sign assignments.",
+      "scope_and_credit": "The no-switching hypothesis belongs to Godsil–Lato §8 question two. The adjacent question three instead asks for existence of multiple state transfer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The return at time zero is excluded. The first sign-negative return can be the minimum, as in the alternative cases of Godsil–Lato Lemma 6.2.",
+      "clause": "minimum-vertex-period",
+      "conclusion": "The denominator is the actual least positive vertex period. Membership in the least-element condition in particular gives T>0.",
+      "definitions": "A return is a transfer from a to the same coordinate line at a. The modulus-one diagonal entry admits either real phase.",
+      "dependencies": "Godsil–Lato §6 and Song §2 define the vertex period. Song's Lemma 2.2 explains why the period is shared by vertices in the same class.",
+      "hypotheses": "The vertex a has a distinct transferring partner. For algebraic Hermitian adjacency in this setting, Song's Lemma 2.1 yields periodicity and nonstationarity.",
+      "nonvacuity": "Song's Lemmas 2.1–2.2 give the relevant vertex periods for distinct PST and Theorem 1.1(ii) yields constructed witnesses with a positive return phase.",
+      "quantifiers": "There is a real witness T. It must belong to the positive return-time set and be at most every member of that set.",
+      "scope_and_credit": "The question uses the minimum period at a participating vertex. The Song proof permits connected witnesses while the Lean period predicate concerns the selected vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For distinct vertices the normalized transfer class is nonzero modulo one. The least positive representative is strictly between zero and one.",
+      "clause": "first-ordered-transfer-ratio",
+      "conclusion": "The source requires the first positive arrival at the specified target. IsLeast identifies this time, yielding the same ratio as the frozen README.",
+      "definitions": "The first time is a real least positive transfer with either sign. Since the denominator T is positive, r*T=τ is equivalent to r=τ/T.",
+      "dependencies": "Godsil–Lato §8 uses a directed example from 3 to 4. Song's Lemma 2.2 gives the transfer times as a single congruence class modulo the vertex period.",
+      "hypotheses": "The same A and ordered distinct pair participate in both the transfer predicate and the switching exclusion. The period is computed at the source a.",
+      "nonvacuity": "Theorem 7.3 of Song exhibits ratios 1/3 and 2/3 for the two directions, illustrating why the ordered pair matters.",
+      "quantifiers": "For the selected ordered pair, the candidate r*T lies in the positive transfer-time set and bounds all its members below.",
+      "scope_and_credit": "This definition instantiates the first time in the original question for its stated pair. It applies irrespective of the graph's order or the size of the complete transfer class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 0 and 1 represent returns. The value 1/2 uses the three-point set {0,1/2,2/3} with rational pairwise cosines and a trivial translation stabilizer.",
+      "clause": "ratio-classification",
+      "conclusion": "Both directions are present. Song 1.1(i)→(iv) bounds each realizable ratio. Song 1.1(iv)→(ii) with the chosen complete time sets and Lemma 6.5 yields each admissible ratio.",
+      "definitions": "The criterion is the strict real interval and existence of a rational q whose real cast is the cosine of 2πr. It classifies the actual ratio, with its unique first positive representative.",
+      "dependencies": "The reduction to the participating connected component preserves the matrix-exponential block. Song's Lemmas 2.1–2.2 and 6.5 and Theorem 1.1 with §5.3 give the complete written deduction.",
+      "hypotheses": "Realizability incorporates adjacency, a distinct pair, no connecting switch, least positive return and least positive directed transfer. The graph and class sizes may vary.",
+      "nonvacuity": "The ratio r=1/3 is realized in Song's Theorem 7.3. Corollary 6.9 gives irrational ratios for a family of complete classes, and both kinds occur within the classification.",
+      "quantifiers": "The outer quantifier covers every real r. For each r the realizability predicate existentially quantifies a finite adjacency, an ordered pair and its minimum vertex period.",
+      "scope_and_credit": "Godsil and Lato posed the question in §8, second bullet. Song proved the classification of complete time sets and the switching restriction from which this pairwise equivalence follows.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46c5d3a8effe001964005037f681ba4e96c1e1f665ff22320ad33db2e8b18e69",
+  "repository": "lean4human/L4H-20261210-164537-3EE8-GodsilLatoFirstTransferPeriodWithoutSwitching",
+  "reviewer_operation": "site-review-wcCBidly2q-J4853dAxhLSnQdy0rGf9iBEZHU47y4Bs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Godsil–Lato §8 second bullet asks about the relation for the participating pair without a connecting switching automorphism. The frozen source and Lean cover the graph domain, matrix evolution, both phases, signed conjugation, the absence condition, the least positive vertex return and least positive directed transfer, and both directions of the exact ratio classification. In Song's fixed v1 the connected component reduction and Lemmas 2.1–2.2 let Theorem 1.1(i)→(iv) apply to every admissible witness. For the converse, Theorem 1.1(iv)→(ii) realizes {0,r} away from one half and {0,1/2,2/3} at one half as complete time sets. The nonzero exchange of a two-point set forces r=1/2. A nontrivial stabilizer of the three-point set would have order three, contradicting membership of 1/2. Lemma 6.5 then excludes a connecting switch and Lemma 2.2 identifies r times the minimum period as first arrival at the selected target.",
+  "source_digest": "12ff2c95658c9a2fde99e36c7223da9d9d853e218ec8daa4f465efc60ca874c3",
+  "target_id": "proposition"
+}
